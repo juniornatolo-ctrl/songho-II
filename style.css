@@ -1,0 +1,320 @@
+/* ==========================================
+   1. STYLE GÉNÉRAL ET ARRIÈRE-PLAN
+   ========================================== */
+body {
+    background-color: #f0e6d2;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+#game-container, #main-menu {
+    text-align: center;
+    max-width: 700px;
+    width: 100%;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+}
+
+h2 {
+    color: #5c3a21;
+    letter-spacing: 1px;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.header-inline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* Boutons de l'entête */
+#pause-game-btn {
+    width: auto;
+    margin: 0;
+    padding: 6px 15px;
+    background-color: #f39c12;
+    font-size: 0.85rem;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+#pause-game-btn:hover { background-color: #e67e22; }
+
+#quit-game-btn {
+    width: auto;
+    margin: 0;
+    padding: 6px 15px;
+    background-color: #d32f2f;
+    font-size: 0.85rem;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+#quit-game-btn:hover { background-color: #b71c1c; }
+
+/* ==========================================
+   2. ÉCRAN D'ACCUEIL / MENU PRINCIPAL
+   ========================================== */
+#main-menu {
+    background-color: #8b5a2b;
+    padding: 40px 20px;
+    border-radius: 20px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    border: 4px solid #70451f;
+    color: white;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+#main-menu h1 {
+    font-size: 2.8rem;
+    margin: 0 0 5px 0;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+}
+
+.menu-subtitle {
+    font-style: italic;
+    color: #f0e6d2;
+    margin-bottom: 25px;
+    font-size: 1.05rem;
+}
+
+.time-config-box {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.time-config-box label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+    color: #f0e6d2;
+}
+.time-config-box input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #5c3a21;
+    text-align: center;
+    box-sizing: border-box;
+}
+.time-hint {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: #dfdfdf;
+    text-align: center;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-btn {
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    width: 100%;
+}
+.menu-btn:hover { transform: scale(1.02); }
+
+.menu-btn.primary { background-color: #4CAF50; color: white; box-shadow: 0 4px 10px rgba(76,175,80,0.3); }
+.menu-btn.primary:hover { background-color: #43a047; }
+.menu-btn.secondary { background-color: #e2d7c5; color: #5c3a21; border: 2px solid #ccbba3; }
+.menu-btn.secondary:hover { background-color: #d7c9b1; }
+
+/* ==========================================
+   3. ZONE DU CHRONOMÈTRE VISUEL
+   ========================================== */
+#timer-container {
+    background-color: #e2d7c5;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #d7c9b1;
+}
+#timer-text {
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #5c3a21;
+    margin-bottom: 5px;
+    text-align: left;
+}
+#timer-bar-bg {
+    width: 100%;
+    height: 10px;
+    background-color: #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+}
+#timer-bar-fill {
+    height: 100%;
+    width: 100%;
+    background-color: #4CAF50;
+    transition: width 0.1s linear, background-color 0.5s ease;
+}
+
+/* ==========================================
+   4. PANNEAU DE STATUT & RÉSEAU
+   ========================================== */
+#status-panel {
+    background-color: #e2d7c5;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    color: #444;
+    border: 1px solid #d7c9b1;
+    font-size: 0.85rem;
+}
+
+.badge { padding: 4px 10px; border-radius: 4px; color: white; }
+.progress-badge { background-color: #2196F3; }
+.over-badge { background-color: #f44336; }
+#turn-indicator { font-size: 1rem; color: #5c3a21; width: 100%; font-weight: bold; }
+
+/* ==========================================
+   5. ZONE DE PARTAGE DU LIEN RÉSEAU
+   ========================================== */
+#share-box input:focus {
+    outline: none;
+    border-color: #8b5a2b;
+}
+#copy-link-btn:hover {
+    background-color: #0b7dda !important;
+}
+
+/* ==========================================
+   6. ZONE DE NOTIFICATION / ALERTE
+   ========================================== */
+#notification {
+    min-height: 20px; margin-bottom: 15px; font-weight: bold; font-size: 0.9rem;
+    color: #d32f2f; background-color: #ffebee; border: 1px solid #ffcdd2;
+    border-radius: 5px; padding: 8px; display: none; animation: shake 0.3s ease-in-out;
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+/* ==========================================
+   7. LE TABLIER DE JEU (SÔNGHO BOARD)
+   ========================================== */
+#board {
+    background-color: #8b5a2b; padding: 15px; border-radius: 18px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 15px; border: 3px solid #70451f;
+}
+.row { display: flex; gap: 10px; justify-content: center; }
+
+.hole {
+    position: relative; width: 13%; aspect-ratio: 1 / 1; background-color: #5c3a21;
+    border-radius: 50%; cursor: pointer; box-shadow: inset 0 4px 8px rgba(0,0,0,0.6);
+    transition: transform 0.2s, background-color 0.2s; user-select: none; display: flex; justify-content: center; align-items: center; overflow: hidden;
+}
+.hole:hover { transform: scale(1.05); background-color: #4a2e1a; }
+.hole.sowing-active { background-color: #7d4d2b; box-shadow: inset 0 0 15px #e5c158, 0 0 10px rgba(229, 193, 88, 0.5); transform: scale(1.08); }
+
+/* Compteur de texte des graines */
+.hole-count { position: absolute; z-index: 2; color: rgba(255, 255, 255, 0.85); font-weight: bold; font-size: 1.1rem; pointer-events: none; text-shadow: 1px 1px 3px rgba(0,0,0,0.9); }
+
+/* Graines physiques individuelles */
+.seed { position: absolute; width: 10px; height: 10px; background-color: #e5c158; border-radius: 50%; box-shadow: 1px 1px 2px rgba(0,0,0,0.4); transition: all 0.2s ease; z-index: 1; }
+
+/* ==========================================
+   8. SCORES ET HISTORIQUE (LOGS)
+   ========================================== */
+#scores { display: flex; justify-content: space-between; margin-top: 15px; }
+.score-box { width: 48%; background-color: #fff; border-radius: 8px; padding: 10px; box-shadow: 0 3px 6px rgba(0,0,0,0.1); border-bottom: 4px solid #ccc; box-sizing: border-box; }
+.score-box.J2 { border-bottom-color: #2196F3; }
+.score-box.J1 { border-bottom-color: #4CAF50; }
+.score-box h3 { margin: 0 0 5px 0; font-size: 0.9rem; color: #5c3a21;}
+.score-box p { margin: 0; font-size: 1.2rem; font-weight: bold; }
+
+/* Panneau de l'historique style terminal noir */
+#log-container { margin-top: 15px; background-color: #1e1e1e; color: #ced4da; border-radius: 8px; padding: 10px; text-align: left; }
+#log-container h3 { margin: 0 0 5px 0; font-size: 0.8rem; color: #ffc107; text-transform: uppercase; border-bottom: 1px solid #333; padding-bottom: 4px; }
+#game-logs { max-height: 100px; overflow-y: auto; font-family: 'Courier New', Courier, monospace; font-size: 0.8rem; }
+.log-entry { margin-bottom: 3px; }
+.log-entry.system { color: #17a2b8; font-style: italic; }
+.log-entry.j1 { color: #81c784; }
+.log-entry.j2 { color: #64b5f6; }
+
+/* Boutons d'action génériques */
+button { padding: 10px 20px; background-color: #8b5a2b; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.9rem; margin-top: 10px; width: 100%; }
+button:hover { background-color: #5c3a21; }
+
+/* ==========================================
+   9. FENÊTRES MODALES (RÈGLES ET VICTOIRE)
+   ========================================== */
+.modal-overlay {
+    display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.85); backdrop-filter: blur(5px); justify-content: center; align-items: center;
+}
+
+.modal-content {
+    background-color: #f0e6d2; padding: 30px; border-radius: 20px; text-align: center;
+    border: 5px solid #8b5a2b; max-width: 400px; width: 90%; box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.rules-content { max-width: 550px; text-align: left; }
+.rules-content h2 { text-align: center; margin-bottom: 15px; }
+
+.rules-body { max-height: 300px; overflow-y: auto; padding-right: 10px; }
+.rules-body h3 { color: #8b5a2b; font-size: 1.05rem; margin: 15px 0 5px 0; border-bottom: 1px dashed #ccbba3; padding-bottom: 3px; }
+.rules-body p { margin: 0 0 10px 0; font-size: 0.9rem; color: #444; line-height: 1.4; }
+
+@keyframes popIn { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Liste des statistiques de fin de jeu */
+.stats-list { text-align: left; background: #e2d7c5; padding: 15px; border-radius: 10px; margin: 15px 0; border: 1px solid #d7c9b1; }
+.stats-list p { margin: 8px 0; font-weight: bold; color: #5c3a21; font-size: 0.95rem; }
+
+#revanch-btn, #close-rules-btn { background-color: #4CAF50; font-size: 1.1rem; padding: 12px; margin-top: 5px; border-radius: 8px; }
+#revanch-btn:hover, #close-rules-btn:hover { background-color: #43a047; }
+
+/* ==========================================
+   10. RESPONSIVE MOBILE (ADAPTATION ÉCRANS)
+   ========================================== */
+@media (max-width: 500px) {
+    body { padding: 5px; }
+    #board { padding: 8px; gap: 8px; border-radius: 12px; }
+    .row { gap: 5px; }
+    .hole-count { font-size: 0.9rem; }
+    .seed { width: 6px; height: 6px; }
+    .score-box p { font-size: 1rem; }
+}
